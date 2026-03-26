@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Music Re-Tuner Pessoal",
+  "version": "2.0",
+  "description": "Re-afina música de 440Hz para 432Hz ou frequências Solfeggio em tempo real.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.music.youtube.com/*",
+    "*://music.apple.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Music Re-Tuner"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://music.youtube.com/*",
+        "*://music.apple.com/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}

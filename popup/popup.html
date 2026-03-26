@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Re-Tuner</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Frequency Tuner</h1>
+      <div class="status-indicator" id="statusIndicator"></div>
+    </header>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="frequencySelect">Frequência Alvo</label>
+        <select id="frequencySelect">
+          <option value="440">440 Hz (Padrão)</option>
+          <option value="174">174 Hz (Alívio)</option>
+          <option value="285">285 Hz (Regeneração)</option>
+          <option value="396">396 Hz (Libertação)</option>
+          <option value="417">417 Hz (Mudança)</option>
+          <option value="432">432 Hz (Natureza)</option>
+          <option value="528">528 Hz (Milagres)</option>
+          <option value="639">639 Hz (Conexão)</option>
+          <option value="741">741 Hz (Intuição)</option>
+          <option value="852">852 Hz (Espiritual)</option>
+          <option value="963">963 Hz (Despertar)</option>
+        </select>
+      </div>
+
+      <div class="control-group toggle-group">
+        <label for="enabledToggle">Ativar Re-Tuner</label>
+        <label class="switch">
+          <input type="checkbox" id="enabledToggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </div>
+
+    <footer>
+      <p>Otimizado para YouTube & Apple Music</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
