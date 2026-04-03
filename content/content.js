@@ -307,7 +307,6 @@
 
   function injectButton(container, currentFreq, enabled, onSelect) {
     injectStyles();
-    if (document.getElementById('mrt-container')) return;
 
     const dropdown = buildDropdown(currentFreq, onSelect);
     const btn = buildButton(`${currentFreq} Hz`);
@@ -347,6 +346,13 @@
     if (checkTimer) return;
     checkTimer = setTimeout(() => {
       checkTimer = null;
+
+      // Limpar containers orfãos na navegação SPA
+      const oldContainers = document.querySelectorAll('#mrt-container');
+      oldContainers.forEach(c => {
+        if (!c.closest('#owner, #below')) c.remove();
+      });
+
       onMediaDetected?.();
     }, 1000);
   }
@@ -423,7 +429,18 @@
 
   function tryInjectButton() {
     if (!isYouTube() || !isWatchPage()) return;
-    if (document.getElementById('mrt-container')) return;
+
+    // Limpar TODOS os containers orfãos (YouTube SPA recreates #owner)
+    const allContainers = document.querySelectorAll('#mrt-container');
+    let existingValid = false;
+    allContainers.forEach(c => {
+      if (c.closest('#owner')) {
+        existingValid = true;
+      } else {
+        c.remove();
+      }
+    });
+    if (existingValid) return;
 
     const anchor =
       document.querySelector('#owner #subscribe-button') ||
