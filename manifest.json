@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Music Re-Tuner Pessoal",
-  "version": "2.0",
+  "name": "Music Re-Tuner",
+  "version": "3.0",
   "description": "Re-afina música de 440Hz para 432Hz ou frequências Solfeggio em tempo real.",
-  "permissions": ["activeTab", "storage", "scripting"],
+  "permissions": ["activeTab", "storage", "alarms"],
   "host_permissions": [
     "*://*.youtube.com/*",
     "*://*.music.youtube.com/*",
@@ -12,6 +12,9 @@
   "action": {
     "default_popup": "popup/popup.html",
     "default_title": "Music Re-Tuner"
+  },
+  "background": {
+    "service_worker": "popup/background.js"
   },
   "content_scripts": [
     {
